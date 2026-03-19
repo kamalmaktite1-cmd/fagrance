@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <title>Fragrance De Grasse | Parfums d'Exception au Maroc</title>
+    <style>
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-marquee { display: inline-block; animation: marquee 30s linear infinite; }
+        .gold-text { color: #D4AF37; }
+        .bg-gold { background-color: #D4AF37; }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-900 flex flex-col min-h-screen">
+
+    <!-- Barre d'annonce animée (Vitesse 30s) -->
+    <div class="bg-black text-white py-2 overflow-hidden whitespace-nowrap text-[10px] sm:text-xs uppercase tracking-[0.2em]">
+        <div class="animate-marquee">
+            <span>✨ Fragrance De Grasse : L'Excellence du Parfum Français au Maroc ✨</span>
+            <span class="mx-20">🇫🇷 Essences de Grasse Certifiées 🇫🇷</span>
+            <span class="mx-20">💎 Parfums de Haute Qualité pour une Tenue Exceptionnelle 💎</span>
+            <span>✨ Livraison Rapide dans tout le Royaume ✨</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-b px-6 py-6 flex justify-between items-center bg-white sticky top-0 z-50 shadow-sm">
+        <a href="/" class="text-xl md:text-3xl font-serif font-bold tracking-tighter uppercase text-black">
+            FRAGRANCE DE <span class="gold-text">GRASSE</span>
+        </a>
+        
+        <!-- Menu Catégories Dynamique -->
+        <div class="hidden lg:flex space-x-10 uppercase text-[11px] font-black tracking-widest text-black">
+            {% for cat in categories %}
+                <a href="{% url 'parfums_par_categorie' cat.slug %}" class="hover:text-amber-600 transition">{{ cat.nom }}</a>
+            {% endfor %}
+        </div>
+
+        <!-- Outils & Compte -->
+        <div class="flex items-center space-x-8">
+            <form action="/" method="GET" class="relative hidden sm:block border-b-2 border-gray-100 pb-1">
+                <input type="text" name="q" placeholder="Rechercher..." value="{{ request.GET.q|default:'' }}" class="outline-none text-sm w-40 focus:w-60 transition-all bg-transparent text-black">
+                <button type="submit" class="absolute right-0 top-1"><i class="fa fa-search text-gray-400 text-sm"></i></button>
+            </form>
+            
+            <div class="flex items-center space-x-6 text-[10px] font-black uppercase tracking-[0.2em]">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'mon_compte' %}" class="hover:text-amber-600">Mon Profil</a>
+                    <form action="{% url 'logout' %}" method="post" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="hover:text-red-600 transition uppercase">Quitter</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="hover:text-amber-600">Connexion</a>
+                    <a href="{% url 'inscription' %}" class="border border-black px-4 py-2 hover:bg-black hover:text-white transition">Inscription</a>
+                {% endif %}
+            </div>
+            
+            <!-- BOUTON PANIER RECTANGLE LARGE -->
+            <a href="{% url 'cart_detail' %}" class="bg-black text-white px-8 py-4 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-[#D4AF37] transition flex items-center space-x-4 shadow-xl">
+                <i class="fa fa-shopping-bag text-lg"></i>
+                <span>PANIER ({{ cart_count|default:"0" }})</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="h-[25vh] bg-stone-50 flex items-center justify-center text-center px-4 border-b">
+            <div class="max-w-2xl text-black">
+                <h2 class="text-3xl md:text-5xl font-serif mb-2 tracking-tight uppercase">
+                    {% if category %}{{ category.nom }}{% else %}Fragrance De Grasse{% endif %}
+                </h2>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-[0.4em]">Collection de Parfums Premium Maroc</p>
+            </div>
+        </section>
+
+        <!-- Grille de Produits -->
+        <section class="container mx-auto px-6 py-20">
+            {% if request.GET.q %}
+                <p class="mb-12 text-sm italic text-gray-500 font-bold uppercase tracking-widest text-center">Résultats pour : "{{ request.GET.q }}"</p>
+            {% endif %}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-24 text-black">
+                {% for parfum in parfums %}
+                <div class="flex flex-col">
+                    <div class="relative aspect-[3/4] bg-stone-100 mb-10 overflow-hidden shadow-sm group">
+                        {% if parfum.image %}
+                            <img src="{{ parfum.image.url }}" alt="{{ parfum.nom }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-1000">
+                        {% endif %}
+                    </div>
+                    <div class="text-center space-y-4">
+                        <p class="text-[11px] text-gray-400 font-bold uppercase tracking-widest">{{ parfum.categorie.nom }}</p>
+                        <h4 class="text-2xl font-serif tracking-tight text-black uppercase">{{ parfum.nom }}</h4>
+                        <p class="gold-text font-black text-xl">{{ parfum.prix }} MAD</p>
+                        <div class="pt-6">
+                            <a href="{% url 'add_to_cart' parfum.id %}" class="inline-block w-full bg-black text-white py-5 text-[12px] font-black uppercase tracking-[0.3em] hover:bg-stone-800 transition shadow-2xl">
+                                Ajouter au panier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-span-full text-center py-20">
+                    <p class="text-gray-400 italic font-bold uppercase tracking-widest text-sm">Aucun parfum trouvé dans cette collection.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-950 text-white pt-24 pb-12 px-10 border-t border-stone-800">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-20 text-center md:text-left pb-16">
+            <div>
+                <h3 class="text-2xl font-serif font-bold mb-8 tracking-widest uppercase italic">Fragrance De <span class="gold-text">Grasse</span></h3>
+                <p class="text-stone-500 text-sm leading-relaxed max-w-sm mx-auto md:mx-0 font-bold">
+                    Reconnu parmi les meilleurs créateurs de parfums au Maroc, nous vous offrons une qualité certifiée de Grasse (France). Nos parfums se distinguent par une tenue exceptionnelle et des essences rares.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-[11px] uppercase tracking-[0.3em] font-black mb-8 text-stone-400">Contact & Support</h3>
+                <ul class="text-stone-300 text-xs space-y-4 font-bold uppercase tracking-widest">
+                    <li><i class="fa fa-phone gold-text mr-3"></i> +212 7 80 98 06 84</li>
+                    <li><i class="fa fa-envelope gold-text mr-3"></i> maktitekamal@outlook.fr</li>
+                    <li>Casablanca, Maroc</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-[11px] uppercase tracking-[0.3em] font-black mb-8 text-stone-400 uppercase">Paiement & Sécurité</h3>
+                <div class="flex justify-center md:justify-start space-x-6 text-5xl text-stone-700">
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-visa"></i>
+                </div>
+                <p class="text-[9px] text-stone-500 mt-6 uppercase tracking-[0.2em] font-bold italic">Expédition Express dans tout le Royaume 🇲🇦</p>
+            </div>
+        </div>
+        <div class="text-center pt-8 border-t border-stone-900 text-stone-700 text-[10px] uppercase font-black tracking-[0.3em]">
+            &copy; 2026 Fragrance De Grasse - Parfumerie de Luxe.
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flottant Corrigé -->
+    <a href="https://wa.me" target="_blank" class="fixed bottom-10 right-10 bg-green-500 text-white p-5 rounded-full shadow-2xl z-50 hover:bg-green-600 transition scale-110">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-white text-black p-10 flex flex-col items-center min-h-screen text-center justify-center">
+    <h1 class="text-2xl font-serif mb-6 uppercase tracking-widest font-black">Transfert Requis</h1>
+    <div class="max-w-md border-2 border-[#D4AF37] p-10 space-y-6 shadow-2xl bg-stone-50">
+        <p class="text-[10px] uppercase font-black text-[#D4AF37] tracking-widest">Via {{ mode }}</p>
+        <p class="text-3xl font-black text-black">{{ commande.total }} MAD</p>
+        <p class="text-sm font-bold text-gray-600">Au nom de : <br><span class="text-black text-xl font-black">KAMAL MAKTITE</span></p>
+        <p class="text-[10px] text-gray-400 font-bold uppercase px-4">Envoyez-nous la photo du reçu pour valider l'envoi de vos parfums.</p>
+        
+        <!-- LIEN WHATSAPP CORRIGÉ -->
+        <a href="https://wa.me{{ commande.id }}" 
+           target="_blank" 
+           class="block bg-green-500 text-white py-5 font-black uppercase tracking-widest text-xs shadow-lg hover:bg-green-600 transition">
+           Envoyer le reçu via WhatsApp
+        </a>
+    </div>
+    <a href="/" class="mt-12 text-[10px] uppercase font-black border-b-2 border-black">Retour boutique</a>
+</body>
+</html>

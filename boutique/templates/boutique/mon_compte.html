@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <title>Mon Profil | Fragrance De Grasse</title>
+</head>
+<body class="bg-stone-50 font-sans text-black min-h-screen flex flex-col">
+
+    <nav class="bg-white border-b px-6 py-5 flex justify-between items-center sticky top-0 z-50">
+        <a href="/" class="text-xl font-serif font-bold tracking-tighter uppercase">FRAGRANCE DE <span class="text-[#D4AF37]">GRASSE</span></a>
+        <div class="flex items-center space-x-6">
+            <span class="text-[10px] font-black uppercase tracking-widest text-gray-400">Espace Client : {{ user.username }}</span>
+            <a href="/" class="text-[10px] font-black uppercase tracking-widest border-b border-black">Retour Boutique</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-serif uppercase tracking-[0.2em] mb-12 text-center text-black">Historique de mes Parfums</h1>
+
+            <div class="space-y-6">
+                {% for cmd in commandes %}
+                <div class="bg-white p-8 border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center group hover:border-[#D4AF37] transition-all">
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-[10px] font-black bg-black text-white px-2 py-1 uppercase tracking-widest text-black">COMMANDE #{{ cmd.id }}</span>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-widest">{{ cmd.date_creation|date:"d F Y" }}</span>
+                        </div>
+                        <p class="text-2xl font-serif font-bold tracking-tight text-black">{{ cmd.total }} MAD</p>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest italic font-bold">Qualité Grasse Certifiée</p>
+                    </div>
+
+                    <div class="mt-6 md:mt-0 flex flex-col items-end">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="h-2 w-2 rounded-full {% if cmd.status == 'Expédiée' %}bg-blue-500{% elif cmd.status == 'Livrée' %}bg-green-500{% else %}bg-amber-500{% endif %}"></div>
+                            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-gray-700">
+                                {{ cmd.status }}
+                            </span>
+                        </div>
+                        <p class="text-[10px] text-green-600 font-bold uppercase tracking-widest flex items-center">
+                            <i class="fa fa-check-circle mr-2"></i> Commande Traitée
+                        </p>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-20 bg-white border border-dashed rounded-sm">
+                    <p class="text-gray-400 italic uppercase tracking-widest text-sm font-bold">Vous n'avez pas encore passé de commande de parfum.</p>
+                    <a href="/" class="mt-6 inline-block bg-black text-white px-8 py-4 text-[10px] font-black uppercase tracking-widest hover:bg-stone-800 transition">Découvrir la collection</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t py-10 text-center">
+        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Fragrance De Grasse | +212 7 80 98 06 84</p>
+    </footer>
+
+</body>
+</html>

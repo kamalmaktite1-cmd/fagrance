@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <title>Paiement Sécurisé | Fragrance De Grasse</title>
+    <style>
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-marquee { display: inline-block; animation: marquee 30s linear infinite; }
+        .gold-text { color: #D4AF37; }
+    </style>
+</head>
+<body class="bg-stone-50 font-sans text-gray-900 flex flex-col min-h-screen">
+
+    <!-- Barre d'annonce -->
+    <div class="bg-black text-white py-2 overflow-hidden whitespace-nowrap text-[10px] uppercase tracking-[0.2em]">
+        <div class="animate-marquee">
+            <span>✨ Fragrance De Grasse : L'Excellence du Parfum Français au Maroc ✨</span>
+            <span class="mx-20">🇫🇷 Essences de Grasse Certifiées 🇫🇷</span>
+            <span>💎 Tenue Exceptionnelle & Qualité Supérieure 💎</span>
+        </div>
+    </div>
+
+    <!-- Navigation simplifiée pour le Checkout -->
+    <nav class="border-b px-6 py-6 flex justify-between items-center bg-white sticky top-0 z-50 shadow-sm">
+        <a href="/" class="text-xl md:text-2xl font-serif font-bold tracking-tighter uppercase text-black">
+            FRAGRANCE DE <span class="gold-text">GRASSE</span>
+        </a>
+        <a href="{% url 'cart_detail' %}" class="text-[10px] font-black uppercase tracking-widest border-b-2 border-black pb-1 hover:text-amber-600 transition">
+            <i class="fa fa-arrow-left mr-2"></i> Retour au panier
+        </a>
+    </nav>
+
+    <main class="flex-grow container mx-auto px-6 py-12">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-2xl md:text-4xl font-serif text-center mb-12 uppercase tracking-[0.2em] font-bold text-black">Finaliser ma Commande</h1>
+            
+            <form method="POST" action="{% url 'checkout' %}" class="grid grid-cols-1 lg:grid-cols-2 gap-12 text-black">
+                {% csrf_token %}
+                
+                <!-- Bloc de gauche : Informations de Livraison -->
+                <div class="space-y-8 bg-white p-8 border shadow-sm rounded-sm">
+                    <h2 class="text-xs font-black uppercase tracking-widest border-b pb-4 mb-6">1. Coordonnées de Livraison</h2>
+                    <div class="space-y-5">
+                        <div class="flex flex-col">
+                            <label class="text-[10px] font-black uppercase tracking-widest mb-2 text-gray-400">Nom Complet</label>
+                            <input type="text" name="nom" required class="w-full border p-4 outline-none focus:border-[#D4AF37] font-bold text-sm bg-stone-50">
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="text-[10px] font-black uppercase tracking-widest mb-2 text-gray-400">Adresse Email</label>
+                            <input type="email" name="email" required class="w-full border p-4 outline-none focus:border-[#D4AF37] font-bold text-sm bg-stone-50">
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="text-[10px] font-black uppercase tracking-widest mb-2 text-gray-400">Adresse de Livraison (Maroc)</label>
+                            <textarea name="adresse" required class="w-full border p-4 h-32 outline-none focus:border-[#D4AF37] font-bold text-sm bg-stone-50" placeholder="Ville, Quartier, Rue, N° d'appartement..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloc de droite : Mode de Règlement & Total -->
+                <div class="space-y-8">
+                    <div class="bg-white p-8 border shadow-sm border-t-4 border-black rounded-sm">
+                        <h2 class="text-xs font-black uppercase tracking-widest border-b pb-4 mb-8">2. Sélectionner un Mode de Paiement</h2>
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-center p-5 border-2 border-stone-100 cursor-pointer hover:border-[#D4AF37] transition group">
+                                <input type="radio" name="payment_method" value="PayPal" checked class="w-5 h-5 accent-black">
+                                <div class="ml-4 flex items-center space-x-3">
+                                    <i class="fab fa-paypal text-xl text-blue-800"></i>
+                                    <span class="text-xs font-black uppercase tracking-widest">PayPal</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center p-5 border-2 border-stone-100 cursor-pointer hover:border-[#D4AF37] transition group">
+                                <input type="radio" name="payment_method" value="Wafacash" class="w-5 h-5 accent-black">
+                                <div class="ml-4">
+                                    <span class="text-xs font-black uppercase tracking-widest block">Wafacash</span>
+                                    <span class="text-[10px] text-gray-400 uppercase tracking-tighter">Instructions affichées après validation</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center p-5 border-2 border-stone-100 cursor-pointer hover:border-[#D4AF37] transition group">
+                                <input type="radio" name="payment_method" value="Cash Plus" class="w-5 h-5 accent-black">
+                                <div class="ml-4">
+                                    <span class="text-xs font-black uppercase tracking-widest block">Cash Plus</span>
+                                    <span class="text-[10px] text-gray-400 uppercase tracking-tighter">Partout au Maroc</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center p-5 border-2 border-stone-100 cursor-pointer hover:border-[#D4AF37] transition group">
+                                <input type="radio" name="payment_method" value="Western Union" class="w-5 h-5 accent-black">
+                                <div class="ml-4">
+                                    <span class="text-xs font-black uppercase tracking-widest block">Western Union</span>
+                                    <span class="text-[10px] text-gray-400 uppercase tracking-tighter">Transfert international</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-stone-100">
+                            <div class="flex justify-between items-center mb-10">
+                                <span class="text-sm font-bold uppercase tracking-widest">Total à régler</span>
+                                <span class="text-3xl font-black text-[#D4AF37]">{{ total }} MAD</span>
+                            </div>
+                            <button type="submit" class="w-full bg-black text-white py-6 font-black uppercase tracking-[0.3em] text-[11px] hover:bg-stone-800 transition shadow-2xl">
+                                Confirmer la Commande
+                            </button>
+                            <p class="text-center mt-6 text-[9px] text-gray-400 uppercase tracking-widest flex items-center justify-center">
+                                <i class="fa fa-lock mr-2"></i> Paiement 100% Sécurisé - Fragrance De Grasse
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer spécifique -->
+    <footer class="bg-stone-950 text-white pt-16 pb-8 px-10 border-t border-stone-800">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 text-center md:text-left pb-10">
+            <div>
+                <h3 class="text-xl font-serif font-bold mb-4 tracking-widest uppercase italic">Fragrance De <span class="gold-text">Grasse</span></h3>
+                <p class="text-stone-500 text-[11px] uppercase tracking-widest font-bold">L'Excellence du Parfum au Maroc | +212 7 80 98 06 84</p>
+            </div>
+            <div class="flex justify-center md:justify-end space-x-6 text-4xl text-stone-700 items-center">
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-cc-visa"></i>
+            </div>
+        </div>
+        <div class="text-center pt-8 border-t border-stone-900 text-stone-700 text-[9px] uppercase font-black tracking-[0.3em]">
+            &copy; 2026 Fragrance De Grasse - Parfumerie de Luxe.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Créer un compte | Fragrance De Grasse</title>
+</head>
+<body class="bg-stone-50 font-sans text-black">
+    <div class="min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-md w-full bg-white p-10 shadow-2xl border-t-4 border-[#D4AF37]">
+            <div class="text-center mb-10">
+                <h1 class="text-2xl font-serif font-bold uppercase tracking-widest">Rejoindre le Luxe</h1>
+                <p class="text-xs text-gray-500 mt-2 uppercase tracking-widest">Fragrance De Grasse</p>
+            </div>
+
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="flex flex-col">
+                        <label class="text-[10px] font-black uppercase tracking-widest mb-2 text-gray-400">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="text-red-500 text-[10px] mt-1 italic">{{ field.errors.as_text }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="w-full bg-black text-white py-4 text-[11px] font-black uppercase tracking-[0.3em] hover:bg-stone-800 transition shadow-lg">
+                    Créer mon compte
+                </button>
+            </form>
+
+            <div class="mt-8 text-center border-t pt-6 text-[10px] font-bold uppercase tracking-widest">
+                Déjà client ? <a href="{% url 'login' %}" class="text-[#D4AF37] hover:underline">Se connecter</a>
+            </div>
+            <div class="mt-4 text-center">
+                <a href="/" class="text-[9px] text-gray-400 uppercase tracking-widest hover:text-black transition">Retour à la boutique</a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Design des inputs Django par défaut */
+        input {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #D4AF37; }
+    </style>
+</body>
+</html>

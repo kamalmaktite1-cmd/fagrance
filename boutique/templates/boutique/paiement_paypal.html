@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <title>Paiement PayPal | Fragrance De Grasse</title>
+</head>
+<body class="bg-stone-50 flex items-center justify-center min-h-screen p-6 font-sans text-black">
+
+    <div class="max-w-md w-full bg-white p-10 border shadow-2xl text-center rounded-sm border-t-4 border-[#003087]">
+        <!-- Infos Boutique -->
+        <div class="mb-8">
+            <i class="fab fa-paypal text-6xl text-[#003087] mb-4"></i>
+            <h1 class="text-xl font-serif font-black uppercase tracking-[0.2em]">Règlement Sécurisé</h1>
+            <p class="text-[10px] text-gray-400 uppercase font-black tracking-widest mt-2">Boutique : Fragrance De Grasse</p>
+            <p class="text-[9px] text-gray-400 uppercase font-bold mt-1">Contact : maktitekamal@outlook.fr</p>
+        </div>
+        
+        <!-- Récapitulatif Commande -->
+        <div class="bg-stone-50 p-8 mb-10 border shadow-inner">
+            <p class="text-[10px] text-gray-400 uppercase font-black tracking-widest mb-2 italic">Total de votre commande</p>
+            <p class="text-sm font-bold uppercase tracking-tighter text-black mb-1">Commande #{{ commande.id }}</p>
+            <div class="text-4xl font-black text-[#D4AF37]">{{ commande.total }} MAD</div>
+        </div>
+        
+        <!-- ZONE DU BOUTON PAYPAL (S'affiche si internet est OK) -->
+        <div id="paypal-button-container" class="min-h-[150px]"></div>
+        
+        <!-- Sécurité -->
+        <div class="mt-8 flex items-center justify-center space-x-4 text-gray-300">
+            <i class="fab fa-cc-visa text-3xl"></i>
+            <i class="fab fa-cc-mastercard text-3xl"></i>
+            <i class="fa fa-lock text-xl"></i>
+        </div>
+
+        <div class="mt-10 pt-6 border-t">
+            <a href="{% url 'cart_detail' %}" class="text-[10px] text-gray-500 uppercase font-black tracking-widest hover:text-red-600 transition">
+                <i class="fa fa-times mr-2"></i> Annuler le paiement
+            </a>
+        </div>
+    </div>
+
+    <!-- SDK PAYPAL : Mode TEST 'sb' activé par défaut -->
+    <!-- Quand tu auras ton vrai ID, remplace 'sb' par ton Client ID -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AcpoNUP9xAvxVjRCirS4XSu62XAMQlupa_UVTXo4PAzLUwnl6tyPugOltr47K3z2HvMGHKMMeB6bJp-E&currency=EUR"></script>
+    
+    <script>
+        paypal.Buttons({
+            style: {
+                layout: 'vertical',
+                color:  'gold',
+                shape:  'rect',
+                label:  'paypal'
+            },
+            createOrder: function(data, actions) {
+                // Conversion MAD en EUR pour le bouton (PayPal ne gère pas le MAD en direct)
+                let amountMad = parseFloat("{{ commande.total }}".replace(',', '.'));
+                // On divise par 11 pour une estimation rapide en Euros pour le test
+                let amountEur = (amountMad / 11).toFixed(2); 
+
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: amountEur,
+                            currency_code: 'EUR'
+                        },
+                        description: "Parfums Fragrance De Grasse - Commande #{{ commande.id }}"
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    // Redirection automatique vers la page de succès après paiement
+                    window.location.href = "{% url 'order_success' %}";
+                });
+            },
+            onError: function (err) {
+                console.error("Erreur PayPal : ", err);
+                alert("Une erreur technique est survenue avec le bouton PayPal. Veuillez nous contacter sur WhatsApp.");
+            }
+        }).render('#paypal-button-container');
+    </script>
+
+</body>
+</html>
